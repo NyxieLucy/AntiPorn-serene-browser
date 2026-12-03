@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AntiPorn: serenity</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">&#128737;</div>
+      <div>
+        <h1>AntiPorn: serenity</h1>
+        <p class="subtitle" id="statusText">Enabled</p>
+      </div>
+    </div>
+
+    <div class="streak-card">
+      <div class="streak-timer" id="streakTimer">—</div>
+      <div class="streak-sub" id="streakSub">since last relapse attempt</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Next milestone: 1 hour</div>
+    </div>
+
+    <div class="mini-stats">
+      <div class="mini-stat">
+        <div class="mini-value" id="bestStreak">—</div>
+        <div class="mini-label">Best streak</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-value" id="relapseCount">0</div>
+        <div class="mini-label">Attempts</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-value" id="todayCount">0</div>
+        <div class="mini-label">Blocked today</div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <p class="quote" id="dailyQuote"></p>
+    </div>
+
+    <div class="controls">
+      <button id="toggleBtn" class="btn btn-primary">Disable</button>
+      <button id="resetBtn" class="btn btn-secondary">Reset</button>
+    </div>
+
+    <button id="calmBtn" class="btn btn-secondary btn-block">Open calm space</button>
+
+    <p class="footer">Blocklist: <span id="listCount">0</span> domains + keyword heuristics<br><span id="totalBlocked">0</span> blocked total</p>
+  </div>
+
+  <script src="../shared/blocklist.js"></script>
+  <script src="../shared/quotes.js"></script>
+  <script src="../shared/streak.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

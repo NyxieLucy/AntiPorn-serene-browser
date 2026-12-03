@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset — AntiPorn: serenity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #042f2e 0%, #0f172a 55%, #1e1b4b 100%);
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 2rem 1rem;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #f8fafc;
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.75);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      color: #38bdf8;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .breath-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.5), rgba(37, 99, 235, 0.2));
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: breathe 19s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%   { transform: scale(0.7); }
+      21%  { transform: scale(1.15); }
+      57.8% { transform: scale(1.15); }
+      100% { transform: scale(0.7); }
+    }
+
+    .breath-phase {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .breath-hint {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .checklist li:hover {
+      background: rgba(51, 65, 85, 0.5);
+    }
+
+    .checklist li.done {
+      opacity: 0.5;
+    }
+
+    .checklist li.done .item-text {
+      text-decoration: line-through;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #475569;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #34d399;
+      font-size: 0.8rem;
+    }
+
+    .checklist li.done .checkbox {
+      border-color: #34d399;
+    }
+
+    .item-text {
+      font-size: 0.95rem;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .link-tile {
+      display: block;
+      background: rgba(51, 65, 85, 0.5);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      border-radius: 8px;
+      padding: 0.75rem 0.6rem;
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .link-tile:hover {
+      border-color: #38bdf8;
+      background: rgba(37, 99, 235, 0.15);
+    }
+
+    .link-tile .tile-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: #94a3b8;
+      font-weight: 400;
+      margin-top: 0.2rem;
+    }
+
+    .streak-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .streak-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .streak-label {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    .quote-box {
+      background: rgba(30, 41, 59, 0.7);
+      border-left: 3px solid #38bdf8;
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      color: #cbd5e1;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: rgba(51, 65, 85, 0.8);
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Breathe. Reset. Move on.</h1>
+    <p class="subtitle">The urge is temporary. This page is here to help you ride it out.</p>
+
+    <div class="streak-row">
+      <div>
+        <div class="streak-value" id="streakTimer">—</div>
+        <div class="streak-label">clean for</div>
+      </div>
+      <div>
+        <div class="streak-value" id="bestStreak">—</div>
+        <div class="streak-label">best streak</div>
+      </div>
+    </div>
+
+    <div class="quote-box" id="quote"></div>
+
+    <div class="card">
+      <h2>4-7-8 Breathing</h2>
+      <div class="breath-wrap">
+        <div class="breath-circle">
+          <span class="breath-phase" id="breathPhase">Breathe in</span>
+        </div>
+        <p class="breath-hint">Follow the circle: inhale 4s, hold 7s, exhale 8s. Three rounds kills most urges.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Do one of these instead</h2>
+      <ul class="checklist" id="checklist">
+        <li data-id="water"><span class="checkbox"></span><span class="item-text">Drink a glass of water</span></li>
+        <li data-id="move"><span class="checkbox"></span><span class="item-text">20 pushups / squats right now</span></li>
+        <li data-id="walk"><span class="checkbox"></span><span class="item-text">Step outside for a 5-min walk</span></li>
+        <li data-id="cold"><span class="checkbox"></span><span class="item-text">Splash cold water on your face</span></li>
+        <li data-id="text"><span class="checkbox"></span><span class="item-text">Text a friend or family member</span></li>
+        <li data-id="shower"><span class="checkbox"></span><span class="item-text">Take a cold shower</span></li>
+        <li data-id="goal"><span class="checkbox"></span><span class="item-text">Open your goal tracker / todo list</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Somewhere better to be</h2>
+      <div class="links-grid">
+        <a class="link-tile" href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia<span class="tile-sub">learn anything</span></a>
+        <a class="link-tile" href="https://news.ycombinator.com" target="_blank" rel="noopener">Hacker News<span class="tile-sub">tech & ideas</span></a>
+        <a class="link-tile" href="https://www.gutenberg.org" target="_blank" rel="noopener">Gutenberg<span class="tile-sub">free books</span></a>
+        <a class="link-tile" href="https://www.ted.com" target="_blank" rel="noopener">TED<span class="tile-sub">talks that matter</span></a>
+        <a class="link-tile" href="https://www.chess.com" target="_blank" rel="noopener">Chess<span class="tile-sub">train your mind</span></a>
+        <a class="link-tile" href="https://www.duolingo.com" target="_blank" rel="noopener">Duolingo<span class="tile-sub">learn a language</span></a>
+        <a class="link-tile" href="https://www.reddit.com/r/GetMotivated/" target="_blank" rel="noopener">GetMotivated<span class="tile-sub">reddit</span></a>
+        <a class="link-tile" href="https://www.nasa.gov" target="_blank" rel="noopener">NASA<span class="tile-sub">look up, literally</span></a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-secondary" id="newQuoteBtn">Another quote</button>
+      <button class="btn btn-primary" id="randomBtn">Surprise me &#8594;</button>
+    </div>
+  </div>
+
+  <script src="../shared/quotes.js"></script>
+  <script src="../shared/streak.js"></script>
+  <script src="healthy.js"></script>
+</body>
+</html>
